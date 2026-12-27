@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقة ترحيب بالأردو</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Tahoma,Arial,sans-serif;background:#fdf8f3;color:#4a3f45;padding:20px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.tools{display:flex;flex-direction:column;gap:10px;width:100%;max-width:380px;direction:rtl}
+.tools input{font:inherit;padding:10px 14px;border:1.5px solid #e3cfd5;border-radius:12px;font-size:1rem;width:100%}
+.themes{display:flex;gap:10px;justify-content:center}
+.themes button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #ccc;cursor:pointer}
+.themes button.on{box-shadow:0 0 0 2.5px #d98fa3}
+#card{width:100%;max-width:380px;aspect-ratio:3/4;border-radius:22px;padding:34px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;box-shadow:0 8px 26px #00000018;border:6px solid #ffffffb0}
+.star{font-size:2rem;color:#ffffffd0}
+.urdu{font-family:'Noto Nastaliq Urdu',serif;line-height:2.3}
+.t1{font-size:1.7rem;font-weight:700}
+.nm{font-size:1.5rem;min-height:2.6rem;border-bottom:2px solid #ffffffa0;padding:0 18px}
+.t2{font-size:1.05rem}
+.wa{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:11px 22px;border-radius:99px;font-weight:700}
+.note{font-size:.8rem;color:#8d8089;max-width:380px;text-align:center}
+</style>
+</head>
+<body>
+<div class="tools">
+<input id="name" placeholder="اپنا نام لکھیں" autocomplete="off">
+<div class="themes" id="themes"></div>
+</div>
+<div id="card">
+<div class="star">✦</div>
+<div class="urdu t1">مدینہ منورہ میں خوش آمدید</div>
+<div class="urdu nm" id="nm">آپ کا نام</div>
+<div class="urdu t2">اللہ آپ کی زیارت قبول فرمائے</div>
+<div class="star">✦</div>
+</div>
+<a class="wa" id="wa" href="#">واٹس ایپ پر بھیجیں</a>
+<p class="note">بطاقة تجريبية. النص الأردو لازم يراجعه شخص يعرف الأردو قبل النشر.</p>
+<script>
+var th=[["#f6d7dd","#e8b4c0"],["#d9e8d6","#b5d1b0"],["#dcd6f0","#c0b6e3"],["#fdf0c9","#f3dc98"]];
+var card=document.getElementById("card"),nm=document.getElementById("nm"),box=document.getElementById("themes");
+function set(i){card.style.background="linear-gradient(160deg,"+th[i][0]+","+th[i][1]+")";
+ [].forEach.call(box.children,function(b,j){b.className=j===i?"on":""})}
+th.forEach(function(c,i){var b=document.createElement("button");b.style.background=c[1];b.onclick=function(){set(i)};box.appendChild(b)});
+set(0);
+function upd(){var v=document.getElementById("name").value.trim();nm.textContent=v||"آپ کا نام";
+ document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent("مدینہ منورہ میں خوش آمدید "+(v||"")+" - اللہ آپ کی زیارت قبول فرمائے")}
+document.getElementById("name").oninput=upd;upd();
+</script>
+</body>
+</html>
