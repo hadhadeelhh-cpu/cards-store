@@ -14,10 +14,7 @@ body.ur{font-family:"Noto Nastaliq Urdu",Tahoma,serif;line-height:2.1}
 .lang button{font:inherit;font-size:.85rem;border:1px solid #e3cfd5;background:#fff;color:var(--ink);padding:3px 14px;border-radius:99px;cursor:pointer}
 .lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .gt-wrap{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 20px 0;font-size:.9rem}
-.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
-body{top:0!important}
-.goog-te-gadget{font-size:0!important}
-.goog-te-gadget select{font-size:.85rem;padding:3px 8px;border:1px solid #e3cfd5;border-radius:99px;background:#fff;color:#4a3f45}
+.gt-wrap select{font-size:.85rem;padding:3px 8px;border:1px solid #e3cfd5;border-radius:99px;background:#fff;color:#4a3f45}
 header{text-align:center;padding:30px 20px 20px}
 header h1{font-size:2.1rem;font-weight:800}
 header p{color:var(--muted);margin-top:6px}
@@ -40,7 +37,7 @@ footer{text-align:center;color:var(--muted);padding:0 20px 40px;font-size:.9rem}
 </head>
 <body>
 <div class="lang" id="lang"></div>
-<div class="gt-wrap"><span>🌐</span><div id="gt"></div></div>
+<div class="gt-wrap"><label for="tr">🌐 ترجمة / Translate</label><select id="tr"></select></div>
 <header><h1 id="h1"></h1><p id="sub"></p></header>
 <div class="tabs" id="tabs"></div>
 <main id="list"></main>
@@ -82,8 +79,14 @@ document.addEventListener("click",function(e){
  else if(c){cur=c;render()}
 });
 render();
-function gtInit(){new google.translate.TranslateElement({pageLanguage:"ar",autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},"gt")}
+var TR=[["","اختر اللغة / Choose language"],["en","English"],["ur","اردو"],["id","Bahasa Indonesia"],["tr","Türkçe"],["fr","Français"],["es","Español"],["de","Deutsch"],["ru","Русский"],["hi","हिन्दी"],["bn","বাংলা"],["fa","فارسی"],["ms","Bahasa Melayu"],["ta","தமிழ்"],["ps","پښتو"],["ha","Hausa"],["sw","Kiswahili"],["zh-CN","中文"],["ja","日本語"],["ko","한국어"],["it","Italiano"],["pt","Português"],["ar","العربية (الأصل)"]];
+(function(){var sel=document.getElementById("tr");
+ sel.innerHTML=TR.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>'}).join("");
+ sel.onchange=function(){var t=sel.value;if(!t)return;
+  var h=location.hostname,path=location.pathname;
+  if(h.indexOf("github.io")<0)return;
+  if(t==="ar"){location.href="https://"+h+path;return}
+  location.href="https://"+h.replace(/-/g,"--").replace(/\./g,"-")+".translate.goog"+path+"?_x_tr_sl=ar&_x_tr_tl="+t+"&_x_tr_hl=ar&_x_tr_pto=wapp"}})();
 </script>
-<script src="https://translate.google.com/translate_a/element.js?cb=gtInit"></script>
 </body>
 </html>
