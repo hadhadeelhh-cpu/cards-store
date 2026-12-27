@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر البطاقات</title>
+<meta name="claude:search" content="متجر بسيط بتصميم مدونة لبيع بطاقات الزواج والبطاقات الفيديو بألوان باستيل هادئة. أقسام للتصفية، وكل بطاقة فيها زر لطلبها عبر واتساب.">
+<style>
+:root{--bg:#fdf8f3;--ink:#4a3f45;--muted:#8d8089;--accent:#d98fa3;--card:#fff;--wa:#25d366}
+*{box-sizing:border-box;margin:0}
+body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{text-align:center;padding:48px 20px 24px}
+header h1{font-size:2.1rem;font-weight:800}
+header p{color:var(--muted);margin-top:6px}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 20px 28px}
+.tabs button{font:inherit;border:1.5px solid var(--accent);background:none;color:var(--accent);padding:6px 20px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff}
+main{max-width:1000px;margin:auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.post{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 2px 14px #00000010;display:flex;flex-direction:column}
+.thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#ffffffcc}
+.body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{font-size:.8rem;color:var(--accent);font-weight:700}
+.body h2{font-size:1.1rem}
+.body p{color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800}
+.wa{background:var(--wa);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:700;font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:0 20px 40px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><h1>متجر البطاقات</h1><p>بطاقات زواج وبطاقات فيديو بتصميم خاص — اطلبي عن طريق واتساب</p></header>
+<div class="tabs" id="tabs"></div>
+<main id="list"></main>
+<footer>للطلبات المخصصة تواصلي معنا على واتساب</footer>
+<script>
+var WHATSAPP = "966500000000";
+var items = [
+ {cat:"بطاقات زواج", title:"بطاقة زواج كلاسيكية", desc:"تصميم أنيق بلمسات ناعمة، جاهزة للطباعة والإرسال.", price:"50 ر.س", c:["#f6d7dd","#e8b4c0"]},
+ {cat:"بطاقات زواج", title:"بطاقة زواج مودرن", desc:"تصميم بسيط وعصري بألوان هادئة.", price:"50 ر.س", c:["#fbe9d7","#f0cdb0"]},
+ {cat:"بطاقات زواج", title:"بطاقة زواج تراثية", desc:"زخارف تراثية بطابع سعودي أصيل.", price:"60 ر.س", c:["#d9e8d6","#b5d1b0"]},
+ {cat:"بطاقات فيديو", title:"بطاقة فيديو دعوة زواج", desc:"فيديو قصير متحرك بموسيقى، مناسب للواتساب والستوري.", price:"120 ر.س", c:["#dcd6f0","#c0b6e3"]},
+ {cat:"بطاقات فيديو", title:"بطاقة فيديو مولود جديد", desc:"فيديو لطيف للإعلان عن المولود.", price:"100 ر.س", c:["#d3e6f2","#b0d0e6"]},
+ {cat:"بطاقات فيديو", title:"بطاقة فيديو تخرج", desc:"فيديو احتفالي بتصميم مخصص.", price:"100 ر.س", c:["#fdf0c9","#f3dc98"]}
+];
+var cats=["الكل"];
+items.forEach(function(i){if(cats.indexOf(i.cat)<0)cats.push(i.cat)});
+var cur="الكل";
+var tabs=document.getElementById("tabs"),list=document.getElementById("list");
+function render(){
+ tabs.innerHTML=cats.map(function(c){return '<button class="'+(c===cur?'on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
+ list.innerHTML=items.filter(function(i){return cur==="الكل"||i.cat===cur}).map(function(i){
+  var msg=encodeURIComponent("هلا، ابي أطلب: "+i.title);
+  return '<article class="post"><div class="thumb" style="background:linear-gradient(135deg,'+i.c[0]+','+i.c[1]+')">✦</div><div class="body"><span class="tag">'+i.cat+'</span><h2>'+i.title+'</h2><p>'+i.desc+'</p><div class="row"><span class="price">'+i.price+'</span><a class="wa" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">اطلبي واتساب</a></div></div></article>';
+ }).join("");
+}
+tabs.onclick=function(e){if(e.target.getAttribute("data-c")){cur=e.target.getAttribute("data-c");render()}};
+render();
+</script>
+</body>
+</html>
