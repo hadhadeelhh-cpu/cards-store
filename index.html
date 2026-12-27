@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>متجر البطاقات</title>
-<meta name="claude:search" content="متجر بسيط بتصميم مدونة لبيع بطاقات الزواج والبطاقات الفيديو بألوان باستيل هادئة. أقسام للتصفية، وكل بطاقة فيها زر لطلبها عبر واتساب.">
+<meta name="claude:search" content="متجر بسيط لبيع بطاقات الزواج والبطاقات الفيديو بألوان باستيل، مع زر لتغيير اللغة بين العربية والإنجليزية والأردو، وزر طلب عبر واتساب لكل بطاقة.">
 <style>
 :root{--bg:#fdf8f3;--ink:#4a3f45;--muted:#8d8089;--accent:#d98fa3;--card:#fff;--wa:#25d366}
 *{box-sizing:border-box;margin:0}
 body{font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-header{text-align:center;padding:48px 20px 24px}
+body.ur{font-family:"Noto Nastaliq Urdu",Tahoma,serif;line-height:2.1}
+.lang{display:flex;gap:6px;justify-content:center;padding:14px 20px 0}
+.lang button{font:inherit;font-size:.85rem;border:1px solid #e3cfd5;background:#fff;color:var(--ink);padding:3px 14px;border-radius:99px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+header{text-align:center;padding:30px 20px 20px}
 header h1{font-size:2.1rem;font-weight:800}
 header p{color:var(--muted);margin-top:6px}
 .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:8px 20px 28px}
@@ -27,34 +31,50 @@ main{max-width:1000px;margin:auto;padding:0 20px 60px;display:grid;grid-template
 .wa{background:var(--wa);color:#fff;text-decoration:none;padding:8px 16px;border-radius:99px;font-weight:700;font-size:.9rem}
 footer{text-align:center;color:var(--muted);padding:0 20px 40px;font-size:.9rem}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap">
 </head>
 <body>
-<header><h1>متجر البطاقات</h1><p>بطاقات زواج وبطاقات فيديو بتصميم خاص — اطلبي عن طريق واتساب</p></header>
+<div class="lang" id="lang"></div>
+<header><h1 id="h1"></h1><p id="sub"></p></header>
 <div class="tabs" id="tabs"></div>
 <main id="list"></main>
-<footer>للطلبات المخصصة تواصلي معنا على واتساب</footer>
+<footer id="foot"></footer>
 <script>
-var WHATSAPP = "966500000000";
-var items = [
- {cat:"بطاقات زواج", title:"بطاقة زواج كلاسيكية", desc:"تصميم أنيق بلمسات ناعمة، جاهزة للطباعة والإرسال.", price:"50 ر.س", c:["#f6d7dd","#e8b4c0"]},
- {cat:"بطاقات زواج", title:"بطاقة زواج مودرن", desc:"تصميم بسيط وعصري بألوان هادئة.", price:"50 ر.س", c:["#fbe9d7","#f0cdb0"]},
- {cat:"بطاقات زواج", title:"بطاقة زواج تراثية", desc:"زخارف تراثية بطابع سعودي أصيل.", price:"60 ر.س", c:["#d9e8d6","#b5d1b0"]},
- {cat:"بطاقات فيديو", title:"بطاقة فيديو دعوة زواج", desc:"فيديو قصير متحرك بموسيقى، مناسب للواتساب والستوري.", price:"120 ر.س", c:["#dcd6f0","#c0b6e3"]},
- {cat:"بطاقات فيديو", title:"بطاقة فيديو مولود جديد", desc:"فيديو لطيف للإعلان عن المولود.", price:"100 ر.س", c:["#d3e6f2","#b0d0e6"]},
- {cat:"بطاقات فيديو", title:"بطاقة فيديو تخرج", desc:"فيديو احتفالي بتصميم مخصص.", price:"100 ر.س", c:["#fdf0c9","#f3dc98"]}
+var WHATSAPP = "966500000000"; // رقم الواتساب بصيغة دولية بدون +
+var L = {
+ ar:{name:"العربية",dir:"rtl",h1:"متجر البطاقات",sub:"بطاقات زواج وبطاقات فيديو بتصميم خاص — اطلبي عن طريق واتساب",all:"الكل",wed:"بطاقات زواج",vid:"بطاقات فيديو",order:"اطلبي واتساب",foot:"للطلبات المخصصة تواصلي معنا على واتساب",msg:"هلا، ابي أطلب: ",cur:"ر.س"},
+ en:{name:"English",dir:"ltr",h1:"Cards Store",sub:"Wedding cards and video cards, custom designed — order via WhatsApp",all:"All",wed:"Wedding cards",vid:"Video cards",order:"Order on WhatsApp",foot:"For custom orders, message us on WhatsApp",msg:"Hello, I'd like to order: ",cur:"SAR"},
+ ur:{name:"اردو",dir:"rtl",h1:"کارڈز اسٹور",sub:"شادی کارڈز اور ویڈیو کارڈز، خاص ڈیزائن میں — واٹس ایپ پر آرڈر کریں",all:"سب",wed:"شادی کارڈز",vid:"ویڈیو کارڈز",order:"واٹس ایپ پر آرڈر کریں",foot:"خصوصی آرڈر کے لیے واٹس ایپ پر رابطہ کریں",msg:"السلام علیکم، میں آرڈر کرنا چاہتا ہوں: ",cur:"ریال"}
+};
+var items=[
+ {k:"wed",p:50,c:["#f6d7dd","#e8b4c0"],t:{ar:"بطاقة زواج كلاسيكية",en:"Classic wedding card",ur:"کلاسک شادی کارڈ"},d:{ar:"تصميم أنيق بلمسات ناعمة، جاهزة للطباعة والإرسال.",en:"Elegant design with soft touches, ready to print and send.",ur:"نرم انداز کا خوبصورت ڈیزائن، پرنٹ اور ارسال کے لیے تیار۔"}},
+ {k:"wed",p:50,c:["#fbe9d7","#f0cdb0"],t:{ar:"بطاقة زواج مودرن",en:"Modern wedding card",ur:"ماڈرن شادی کارڈ"},d:{ar:"تصميم بسيط وعصري بألوان هادئة.",en:"Simple, modern design in calm colors.",ur:"پرسکون رنگوں میں سادہ اور جدید ڈیزائن۔"}},
+ {k:"wed",p:60,c:["#d9e8d6","#b5d1b0"],t:{ar:"بطاقة زواج تراثية",en:"Heritage wedding card",ur:"روایتی شادی کارڈ"},d:{ar:"زخارف تراثية بطابع سعودي أصيل.",en:"Traditional patterns with an authentic Saudi touch.",ur:"اصل سعودی انداز کے روایتی نقش و نگار۔"}},
+ {k:"vid",p:120,c:["#dcd6f0","#c0b6e3"],t:{ar:"بطاقة فيديو دعوة زواج",en:"Wedding invitation video card",ur:"شادی دعوت ویڈیو کارڈ"},d:{ar:"فيديو قصير متحرك بموسيقى، مناسب للواتساب والستوري.",en:"Short animated video with music, great for WhatsApp and stories.",ur:"موسیقی کے ساتھ مختصر اینیمیٹڈ ویڈیو، واٹس ایپ اور اسٹوری کے لیے موزوں۔"}},
+ {k:"vid",p:100,c:["#d3e6f2","#b0d0e6"],t:{ar:"بطاقة فيديو مولود جديد",en:"New baby video card",ur:"نومولود ویڈیو کارڈ"},d:{ar:"فيديو لطيف للإعلان عن المولود.",en:"A sweet video to announce the new baby.",ur:"نومولود کے اعلان کے لیے پیارا ویڈیو۔"}},
+ {k:"vid",p:100,c:["#fdf0c9","#f3dc98"],t:{ar:"بطاقة فيديو تخرج",en:"Graduation video card",ur:"گریجویشن ویڈیو کارڈ"},d:{ar:"فيديو احتفالي بتصميم مخصص.",en:"A celebratory video with a custom design.",ur:"خاص ڈیزائن کے ساتھ جشن کا ویڈیو۔"}}
 ];
-var cats=["الكل"];
-items.forEach(function(i){if(cats.indexOf(i.cat)<0)cats.push(i.cat)});
-var cur="الكل";
-var tabs=document.getElementById("tabs"),list=document.getElementById("list");
+var lang="ar",cur="all";
+try{var s=localStorage.getItem("lang");if(s&&L[s])lang=s}catch(e){}
 function render(){
- tabs.innerHTML=cats.map(function(c){return '<button class="'+(c===cur?'on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
- list.innerHTML=items.filter(function(i){return cur==="الكل"||i.cat===cur}).map(function(i){
-  var msg=encodeURIComponent("هلا، ابي أطلب: "+i.title);
-  return '<article class="post"><div class="thumb" style="background:linear-gradient(135deg,'+i.c[0]+','+i.c[1]+')">✦</div><div class="body"><span class="tag">'+i.cat+'</span><h2>'+i.title+'</h2><p>'+i.desc+'</p><div class="row"><span class="price">'+i.price+'</span><a class="wa" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">اطلبي واتساب</a></div></div></article>';
+ var T=L[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=T.dir;
+ document.body.className=lang;
+ document.getElementById("h1").textContent=T.h1;
+ document.getElementById("sub").textContent=T.sub;
+ document.getElementById("foot").textContent=T.foot;
+ document.getElementById("lang").innerHTML=Object.keys(L).map(function(k){return '<button class="'+(k===lang?'on':'')+'" data-l="'+k+'">'+L[k].name+'</button>'}).join("");
+ document.getElementById("tabs").innerHTML=["all","wed","vid"].map(function(c){return '<button class="'+(c===cur?'on':'')+'" data-c="'+c+'">'+T[c]+'</button>'}).join("");
+ document.getElementById("list").innerHTML=items.filter(function(i){return cur==="all"||i.k===cur}).map(function(i){
+  var m=encodeURIComponent(T.msg+i.t[lang]);
+  return '<article class="post"><div class="thumb" style="background:linear-gradient(135deg,'+i.c[0]+','+i.c[1]+')">✦</div><div class="body"><span class="tag">'+T[i.k]+'</span><h2>'+i.t[lang]+'</h2><p>'+i.d[lang]+'</p><div class="row"><span class="price">'+i.p+' '+T.cur+'</span><a class="wa" href="https://wa.me/'+WHATSAPP+'?text='+m+'">'+T.order+'</a></div></div></article>';
  }).join("");
 }
-tabs.onclick=function(e){if(e.target.getAttribute("data-c")){cur=e.target.getAttribute("data-c");render()}};
+document.addEventListener("click",function(e){
+ var l=e.target.getAttribute("data-l"),c=e.target.getAttribute("data-c");
+ if(l){lang=l;try{localStorage.setItem("lang",l)}catch(x){}render()}
+ else if(c){cur=c;render()}
+});
 render();
 </script>
 </body>
